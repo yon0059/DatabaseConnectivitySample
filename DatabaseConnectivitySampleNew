@@ -1,0 +1,32 @@
+import java.sql.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/batch10_db";
+        String username = "root";
+        String password = "";
+
+        try (Connection connection = DriverManager.getConnection(url, username, password);) {
+            String query = "SELECT * FROM students";
+            Statement statement = connection.createStatement();
+
+            ResultSet resultSet = statement.executeQuery(query);
+
+            while (resultSet.next()) {
+                System.out.println(resultSet.getString("id"));
+                System.out.println(resultSet.getString("first_name"));
+                System.out.println(resultSet.getString("last_name"));
+                System.out.println(resultSet.getString("email"));
+                System.out.println("---------------------");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+            //create database
+            //go to mvnrepository.com, create dependencies
+
+        }
+    }
+}
